@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EARN WAVE - Account Upgrade Required</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0a0f;
+            --secondary-dark: #1a1a2e;
+            --accent-purple: #9c27b0;
+            --accent-pink: #e91e63;
+            --text-light: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --card-bg: rgba(26, 26, 46, 0.95);
+            --card-border: rgba(156, 39, 176, 0.3);
+            --glass-bg: rgba(26, 26, 46, 0.6);
+            --glass-border: rgba(156, 39, 176, 0.4);
+            --cube-color: rgba(233, 30, 99, 0.05);
+            --cube-border: rgba(233, 30, 99, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-light);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        
+        /* Background with animated cubes */
+        .bg-cubes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .cube {
+            position: absolute;
+            background-color: var(--cube-color);
+            border: 1px solid var(--cube-border);
+            opacity: 0.7;
+            animation: float 20s infinite linear;
+            transform-style: preserve-3d;
+        }
+        
+        .cube:before, .cube:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border: inherit;
+        }
+        
+        .cube:before {
+            transform: rotateX(90deg) translateZ(30px);
+        }
+        
+        .cube:after {
+            transform: rotateY(90deg) translateZ(30px);
+        }
+        
+        .cube-1 {
+            width: 60px;
+            height: 60px;
+            top: 10%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+        
+        .cube-2 {
+            width: 40px;
+            height: 40px;
+            top: 70%;
+            left: 80%;
+            animation-duration: 30s;
+            animation-delay: 2s;
+        }
+        
+        .cube-3 {
+            width: 80px;
+            height: 80px;
+            top: 40%;
+            left: 30%;
+            animation-duration: 35s;
+            animation-delay: 5s;
+        }
+        
+        .cube-4 {
+            width: 30px;
+            height: 30px;
+            top: 20%;
+            left: 70%;
+            animation-duration: 22s;
+            animation-delay: 1s;
+        }
+        
+        .cube-5 {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 15%;
+            animation-duration: 28s;
+            animation-delay: 3s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(50px, 30px) rotate(90deg);
+            }
+            50% {
+                transform: translate(100px, 0) rotate(180deg);
+            }
+            75% {
+                transform: translate(50px, -30px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        /* Notification Popup */
+        .notification-popup {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: clamp(20px, 5vw, 40px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--card-border);
+            width: 100%;
+            max-width: min(500px, 90vw);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .notification-popup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(156, 39, 176, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .notification-popup:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .notification-icon {
+            font-size: clamp(40px, 10vw, 70px);
+            margin-bottom: clamp(15px, 4vw, 25px);
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+        
+        .notification-title {
+            font-size: clamp(22px, 6vw, 32px);
+            font-weight: 700;
+            margin-bottom: clamp(10px, 3vw, 20px);
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        
+        .notification-message {
+            font-size: clamp(14px, 4vw, 16px);
+            color: var(--text-secondary);
+            margin-bottom: clamp(20px, 5vw, 30px);
+            line-height: 1.6;
+        }
+        
+        .activation-form {
+            margin-top: clamp(15px, 4vw, 25px);
+        }
+        
+        .form-group {
+            margin-bottom: clamp(15px, 4vw, 20px);
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: clamp(13px, 3.5vw, 14px);
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: clamp(10px, 3vw, 14px) clamp(12px, 3vw, 16px);
+            font-size: clamp(14px, 4vw, 16px);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-family: 'Bricolage Grotesque', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 2px rgba(156, 39, 176, 0.2);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            color: var(--text-light);
+            border: none;
+            border-radius: 10px;
+            padding: clamp(12px, 3vw, 14px) clamp(16px, 4vw, 20px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            width: 100%;
+            font-size: clamp(15px, 4vw, 17px);
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(156, 39, 176, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            color: var(--accent-pink);
+            font-size: clamp(13px, 3.5vw, 14px);
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+        
+        .success-message {
+            color: #4ade80;
+            font-size: clamp(13px, 3.5vw, 14px);
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+        
+        .upgrade-features {
+            margin-top: clamp(20px, 5vw, 30px);
+            text-align: left;
+        }
+        
+        .upgrade-features h3 {
+            font-size: clamp(16px, 4.5vw, 20px);
+            margin-bottom: clamp(12px, 3vw, 16px);
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: clamp(13px, 3.5vw, 15px);
+        }
+        
+        .feature-list li i {
+            color: var(--accent-purple);
+            margin-right: 12px;
+            font-size: clamp(14px, 3.5vw, 16px);
+            flex-shrink: 0;
+        }
+        
+        .contact-support {
+            margin-top: clamp(20px, 5vw, 30px);
+            font-size: clamp(13px, 3.5vw, 14px);
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .contact-support a {
+            color: var(--accent-pink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-support a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: clamp(12px, 3vw, 14px);
+            z-index: 5;
+            padding: 0 20px;
+        }
+        
+        /* Animation for shake effect */
+        @keyframes shake {
+            0%, 100% {transform: translateX(0);}
+            10%, 30%, 50%, 70%, 90% {transform: translateX(-5px);}
+            20%, 40%, 60%, 80% {transform: translateX(5px);}
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .notification-popup {
+                padding: 20px 18px;
+                border-radius: 16px;
+            }
+            
+            .feature-list {
+                gap: 8px;
+            }
+            
+            .footer {
+                bottom: 10px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .feature-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .notification-popup {
+                max-width: 500px;
+            }
+        }
+        
+        /* For very small screens */
+        @media (max-width: 320px) {
+            body {
+                padding: 10px;
+            }
+            
+            .notification-popup {
+                padding: 15px;
+                border-radius: 14px;
+            }
+            
+            .notification-icon {
+                margin-bottom: 12px;
+            }
+            
+            .notification-title {
+                margin-bottom: 12px;
+            }
+            
+            .notification-message {
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* For very large screens */
+        @media (min-width: 1440px) {
+            html {
+                font-size: 18px;
+            }
+            
+            .notification-popup {
+                max-width: 550px;
+                padding: 45px;
+            }
+        }
+        
+        /* Prevent text size adjustment on orientation change */
+        @media (orientation: landscape) and (max-height: 500px) {
+            body {
+                padding: 10px;
+            }
+            
+            .notification-popup {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Cubes -->
+    <div class="bg-cubes">
+        <div class="cube cube-1"></div>
+        <div class="cube cube-2"></div>
+        <div class="cube cube-3"></div>
+        <div class="cube cube-4"></div>
+        <div class="cube cube-5"></div>
+    </div>
+    
+    <!-- Notification Popup -->
+    <div class="notification-popup">
+        <div class="notification-icon">
+            <i class="fas fa-lock"></i>
+        </div>
+        <h1 class="notification-title">Account Upgrade Required</h1>
+        <p class="notification-message">You need to upgrade your account before you can withdraw funds. Please enter your activation key to proceed.</p>
+        
+        <div class="activation-form">
+            <div class="form-group">
+                <label for="activationKey" class="form-label">Enter Activation Key</label>
+                <input type="text" class="form-control" id="activationKey" placeholder="Enter your activation key">
+                <div class="error-message" id="errorMessage">
+                    <i class="fas fa-exclamation-circle"></i> Invalid Key
+                </div>
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> Key Verified Successfully!
+                </div>
+            </div>
+            <button class="btn" id="activateBtn">Activate Account</button>
+        </div>
+        
+        <div class="upgrade-features">
+            <h3>Upgrade Benefits:</h3>
+            <ul class="feature-list">
+                <li><i class="fas fa-check"></i> Unlimited withdrawals</li>
+                <li><i class="fas fa-check"></i> Higher earning rates</li>
+                <li><i class="fas fa-check"></i> Priority support</li>
+                <li><i class="fas fa-check"></i> Access to premium features</li>
+                <li><i class="fas fa-check"></i> Faster processing</li>
+                <li><i class="fas fa-check"></i> Exclusive rewards</li>
+            </ul>
+        </div>
+        
+        <div class="contact-support">
+            Need help? <a href="https://wa.me/2348108703657" target="_blank">Contact Support</a>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 EARN WAVE. All rights reserved
+    </div>
+    
+    <script>
+        // DOM Elements
+        const activationKeyInput = document.getElementById('activationKey');
+        const activateBtn = document.getElementById('activateBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Valid activation keys (for demonstration)
+        const validKeys = [
+            "EARN2025WAVE",
+            "UPGRADE2025",
+            "PREMIUMACCESS",
+            "WITHDRAWPRO"
+        ];
+        
+        // Activation button click handler
+        activateBtn.addEventListener('click', function() {
+            const key = activationKeyInput.value.trim();
+            
+            // Hide previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Check if key is empty
+            if (!key) {
+                showError("Please enter an activation key");
+                return;
+            }
+            
+            // Check if key is valid
+            if (validKeys.includes(key.toUpperCase())) {
+                showSuccess();
+                
+                // Simulate account activation
+                setTimeout(() => {
+                    alert("Account upgraded successfully! You can now withdraw funds.");
+                    // In a real application, you would redirect to the withdrawal page
+                    // window.location.href = "withdraw.html";
+                }, 1000);
+            } else {
+                showError("Invalid activation key");
+            }
+        });
+        
+        // Show error message
+        function showError(message) {
+            errorMessage.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            errorMessage.style.display = 'block';
+            
+            // Add shake animation to input
+            activationKeyInput.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                activationKeyInput.style.animation = '';
+            }, 500);
+        }
+        
+        // Show success message
+        function showSuccess() {
+            successMessage.style.display = 'block';
+            activateBtn.textContent = 'Activating...';
+            activateBtn.disabled = true;
+        }
+        
+        // Allow Enter key to submit
+        activationKeyInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                activateBtn.click();
+            }
+        });
+        
+        // Focus on input when page loads
+        window.addEventListener('load', function() {
+            activationKeyInput.focus();
+        });
+    </script>
+</body>
+</html>
